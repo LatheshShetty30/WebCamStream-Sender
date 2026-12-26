@@ -1,0 +1,5 @@
+# Your pairing key lives in this file. Never commit it.
+*.asset
+
+.venv/
+__pycache__/
