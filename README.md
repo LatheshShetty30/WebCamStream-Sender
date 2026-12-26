@@ -35,6 +35,24 @@ python app.py
 
 Without a window: `python sender.py --settings <file> --camera "Camera name"`, or `--test-pattern`.
 
+## Set up the viewer scene for this sender
+
+The viewer is built in Unity from [WebCamFeed_WebRTC](https://github.com/LatheshShetty30/WebCamFeed_WebRTC). Do this once. You do **not** build the Unity sender.
+
+1. Install Unity 6000.3, adding **Android Build Support** (with SDK, NDK and OpenJDK) if you use Quest standalone.
+2. Clone the viewer project and open it in Unity Hub:
+   ```sh
+   git clone https://github.com/LatheshShetty30/WebCamFeed_WebRTC.git
+   ```
+3. Open **Tools > WebCam Stream**. This creates the settings file with your pairing key.
+4. Leave the camera settings alone; you choose the camera in this app. Keep ports 47800 and 47801, and leave **Sender Address** empty.
+5. Leave **Viewer Scene** empty to use the default screen.
+6. Press **Build PCVR Viewer** or **Build Quest APK**. The result is in the project's `Builds` folder.
+7. In this app, press **Browse** and choose `Assets/WebcamStream/Resources/WebcamStreamSettings.asset` from that project.
+8. Press **Start** here, then start the viewer.
+
+The viewer project's README covers installing on the headset, firewall settings and custom scenes.
+
 ## Do's and don'ts
 
 | Do | Don't |
